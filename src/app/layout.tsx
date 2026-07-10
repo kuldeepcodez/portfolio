@@ -48,6 +48,9 @@ export const metadata: Metadata = {
   },
 };
 
+import { ViewsCounter } from "@/components/ui/ViewsCounter";
+import { Chatbot } from "@/components/ui/Chatbot";
+
 export default function RootLayout({
   children,
 }: {
@@ -55,7 +58,11 @@ export default function RootLayout({
 }) {
   return (
     <html lang="en" className={`${inter.variable} ${instrumentSerif.variable}`} suppressHydrationWarning>
-      <body suppressHydrationWarning>{children}</body>
+      <body suppressHydrationWarning>
+        {children}
+        <ViewsCounter />
+        <Chatbot />
+      </body>
     </html>
   );
 }

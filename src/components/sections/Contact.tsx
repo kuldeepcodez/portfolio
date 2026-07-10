@@ -16,16 +16,21 @@ export function Contact() {
           initial="hidden"
           whileInView="visible"
           viewport={{ once: true, margin: "-80px" }}
-          style={{ maxWidth: "800px" }}
+          className="bento-card"
+          style={{
+            padding: "3.5rem 3rem",
+            maxWidth: "900px",
+            marginInline: "auto",
+          }}
         >
           {/* Large heading */}
           <motion.h2
             variants={fadeUp}
             style={{
-              fontSize: "clamp(2.5rem, 8vw, 6rem)",
-              fontWeight: 700,
-              letterSpacing: "-0.03em",
-              lineHeight: 1.05,
+              fontSize: "clamp(2.25rem, 6vw, 4.25rem)",
+              fontWeight: 900,
+              letterSpacing: "-0.04em",
+              lineHeight: 1.1,
               color: "var(--fg)",
               marginBottom: "2rem",
             }}
@@ -33,26 +38,23 @@ export function Contact() {
             {personal.contactHeading.line1}
             <br />
             {personal.contactHeading.line2}{" "}
-            <em
+            <span
               style={{
-                fontFamily: "var(--font-serif)",
-                fontStyle: "italic",
-                fontWeight: 400,
                 color: "var(--accent)",
               }}
             >
               {personal.contactHeading.italic}
-            </em>
+            </span>
           </motion.h2>
 
           <motion.p
             variants={fadeUp}
             style={{
-              fontSize: "1rem",
-              lineHeight: 1.8,
+              fontSize: "1.05rem",
+              lineHeight: 1.7,
               color: "var(--fg-secondary)",
-              maxWidth: "50ch",
-              marginBottom: "3.5rem",
+              maxWidth: "52ch",
+              marginBottom: "3rem",
             }}
           >
             I&apos;m open to interesting projects, collaborations, and conversations.
@@ -60,7 +62,7 @@ export function Contact() {
           </motion.p>
 
           {/* Email CTA */}
-          <motion.div variants={fadeUp} style={{ marginBottom: "4rem" }}>
+          <motion.div variants={fadeUp} style={{ marginBottom: "3.5rem" }}>
             <a
               href={`mailto:${personal.email}`}
               aria-label={`Send email to ${personal.email}`}
@@ -73,18 +75,13 @@ export function Contact() {
             >
               <span
                 style={{
-                  fontSize: "clamp(1.125rem, 3vw, 1.75rem)",
-                  fontWeight: 600,
-                  color: "var(--fg)",
+                  fontSize: "clamp(1.1rem, 2.5vw, 1.6rem)",
+                  fontWeight: 700,
+                  color: "var(--accent)",
                   letterSpacing: "-0.01em",
-                  transition: "color 0.2s ease",
+                  borderBottom: "2px solid var(--accent)",
+                  paddingBottom: "0.25rem",
                 }}
-                onMouseEnter={(e) =>
-                  ((e.currentTarget as HTMLElement).style.color = "var(--accent)")
-                }
-                onMouseLeave={(e) =>
-                  ((e.currentTarget as HTMLElement).style.color = "var(--fg)")
-                }
               >
                 {personal.email}
               </span>
@@ -98,7 +95,7 @@ export function Contact() {
               display: "flex",
               flexWrap: "wrap",
               alignItems: "center",
-              gap: "2.5rem",
+              gap: "2rem",
               paddingTop: "2rem",
               borderTop: "1px solid var(--border)",
             }}
@@ -113,8 +110,8 @@ export function Contact() {
                   display: "flex",
                   alignItems: "center",
                   gap: "0.4rem",
-                  fontSize: "0.9375rem",
-                  fontWeight: 600,
+                  fontSize: "0.9rem",
+                  fontWeight: 700,
                   color: "var(--fg-secondary)",
                   transition: "color 0.2s ease",
                 }}

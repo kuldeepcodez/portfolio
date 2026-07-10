@@ -13,25 +13,20 @@ const navLinks = [
 ];
 
 export function Header() {
-  const [scrolled, setScrolled] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
   const { scrollY } = useScroll();
 
+  // Match the slate-50 background of the bento theme (RGB: 248, 250, 252)
   const headerBg = useTransform(
     scrollY,
     [0, 80],
-    ["rgba(245, 244, 240, 0)", "rgba(245, 244, 240, 0.95)"]
+    ["rgba(248, 250, 252, 0)", "rgba(248, 250, 252, 0.95)"]
   );
   const headerBorder = useTransform(
     scrollY,
     [0, 80],
-    ["rgba(221, 219, 214, 0)", "rgba(221, 219, 214, 1)"]
+    ["rgba(226, 232, 240, 0)", "rgba(226, 232, 240, 1)"]
   );
-
-  useEffect(() => {
-    const unsub = scrollY.on("change", (v) => setScrolled(v > 40));
-    return () => unsub();
-  }, [scrollY]);
 
   return (
     <motion.header
@@ -43,14 +38,40 @@ export function Header() {
     >
       <div className="container">
         <div className="flex items-center justify-between h-16">
-          {/* Logo */}
+          {/* Styled Premium Logo */}
           <a
             href="#"
-            className="font-mono text-sm font-medium tracking-wider uppercase transition-opacity hover:opacity-70"
-            style={{ color: "var(--fg)" }}
+            style={{
+              display: "flex",
+              alignItems: "center",
+              gap: "0.5rem",
+              fontSize: "0.9rem",
+              fontWeight: 800,
+              letterSpacing: "-0.02em",
+              color: "var(--fg)",
+            }}
             aria-label="Home"
           >
-            {personal.initials}
+            <div
+              style={{
+                width: "1.75rem",
+                height: "1.75rem",
+                borderRadius: "6px",
+                background: "var(--fg)",
+                color: "var(--bg-card)",
+                display: "flex",
+                alignItems: "center",
+                justifyContent: "center",
+                fontWeight: 900,
+                fontSize: "0.8rem",
+                boxShadow: "var(--shadow-sm)",
+              }}
+            >
+              K
+            </div>
+            <span>
+              kuldeep<span style={{ color: "var(--accent)" }}>.</span>
+            </span>
           </a>
 
           {/* Desktop Nav */}
@@ -63,7 +84,7 @@ export function Header() {
                 key={link.href}
                 href={link.href}
                 className="text-sm transition-colors duration-200"
-                style={{ color: "var(--fg-secondary)" }}
+                style={{ color: "var(--fg-secondary)", fontWeight: 600 }}
                 onMouseEnter={(e) =>
                   ((e.target as HTMLElement).style.color = "var(--fg)")
                 }
@@ -81,7 +102,7 @@ export function Header() {
             <div className="hidden md:flex items-center gap-2">
               <span
                 className="w-1.5 h-1.5 rounded-full animate-pulse"
-                style={{ background: "#4ade80" }}
+                style={{ background: "#10b981" }}
                 aria-hidden="true"
               />
               <span
@@ -141,7 +162,7 @@ export function Header() {
                   key={link.href}
                   href={link.href}
                   className="text-sm py-1"
-                  style={{ color: "var(--fg-secondary)" }}
+                  style={{ color: "var(--fg-secondary)", fontWeight: 600 }}
                   onClick={() => setMenuOpen(false)}
                 >
                   {link.label}

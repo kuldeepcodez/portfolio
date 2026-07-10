@@ -17,13 +17,25 @@ export function Projects() {
           initial="hidden"
           whileInView="visible"
           viewport={{ once: true }}
-          className="text-4xl md:text-5xl font-semibold tracking-tight mb-16"
-          style={{ color: "var(--fg)" }}
+          style={{
+            fontSize: "clamp(2rem, 5vw, 3.5rem)",
+            fontWeight: 850,
+            letterSpacing: "-0.04em",
+            color: "var(--fg)",
+            marginBottom: "3.5rem",
+          }}
         >
           Things I&apos;ve built
         </motion.h2>
 
-        <div>
+        <div
+          style={{
+            display: "grid",
+            gridTemplateColumns: "repeat(auto-fit, minmax(320px, 1fr))",
+            gap: "1.5rem",
+          }}
+          className="projects-bento-grid"
+        >
           {projects.map((project, index) => (
             <ProjectCard key={project.id} project={project} index={index} />
           ))}

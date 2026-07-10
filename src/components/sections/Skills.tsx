@@ -24,10 +24,10 @@ export function Skills() {
           viewport={{ once: true }}
           style={{
             fontSize: "clamp(2rem, 5vw, 3.5rem)",
-            fontWeight: 700,
-            letterSpacing: "-0.03em",
+            fontWeight: 850,
+            letterSpacing: "-0.04em",
             color: "var(--fg)",
-            marginBottom: "4rem",
+            marginBottom: "3.5rem",
           }}
         >
           What I work with
@@ -40,12 +40,12 @@ export function Skills() {
           viewport={{ once: true, margin: "-60px" }}
           style={{
             display: "grid",
-            gridTemplateColumns: "repeat(auto-fit, minmax(240px, 1fr))",
-            gap: "3rem",
+            gridTemplateColumns: "repeat(auto-fit, minmax(260px, 1fr))",
+            gap: "1.5rem",
           }}
         >
           {Object.entries(skills).map(([category, items]) => (
-            <motion.div key={category} variants={fadeUp}>
+            <motion.div key={category} variants={fadeUp} className="bento-card">
               <SkillGroup category={category} skills={items} />
             </motion.div>
           ))}
@@ -58,10 +58,10 @@ export function Skills() {
           viewport={{ once: true }}
           style={{
             marginTop: "3.5rem",
-            fontFamily: "var(--font-inter), monospace",
+            fontFamily: "var(--font-inter), sans-serif",
             fontSize: "0.75rem",
-            fontWeight: 500,
-            letterSpacing: "0.06em",
+            fontWeight: 600,
+            letterSpacing: "0.05em",
             color: "var(--fg-muted)",
             fontStyle: "italic",
           }}

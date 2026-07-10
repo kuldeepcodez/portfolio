@@ -27,14 +27,22 @@ export function ViewsCounter() {
   if (count === null) return null;
 
   return (
-    <span
-      style={{
-        fontFamily: "var(--font-inter), monospace",
-        fontSize: "0.75rem",
-        color: "var(--fg-muted)",
-      }}
-    >
-      Views: {count}
-    </span>
+    <div className="floating-left-views">
+      <svg
+        width="14"
+        height="14"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="2.5"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+        style={{ color: "var(--accent)", flexShrink: 0 }}
+      >
+        <path d="M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0z" />
+        <circle cx="12" cy="12" r="3" />
+      </svg>
+      <span>{count} Views</span>
+    </div>
   );
 }

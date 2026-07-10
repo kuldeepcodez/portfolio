@@ -8,191 +8,168 @@ interface ProjectCardProps {
   index: number;
 }
 
-export function ProjectCard({ project, index }: ProjectCardProps) {
-  const isEven = index % 2 === 0;
-
+export function ProjectCard({ project }: ProjectCardProps) {
   return (
     <motion.article
-      initial={{ opacity: 0, y: 48 }}
+      initial={{ opacity: 0, y: 32 }}
       whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, margin: "-80px" }}
-      transition={{ duration: 0.7, ease: [0.25, 0.1, 0.25, 1] }}
+      viewport={{ once: true, margin: "-40px" }}
+      transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
+      className="bento-card"
       style={{
-        borderTop: "1px solid var(--border)",
-        paddingTop: "4rem",
-        paddingBottom: "4rem",
+        display: "flex",
+        flexDirection: "column",
+        justifyContent: "space-between",
+        height: "100%",
+        padding: "2.25rem",
       }}
     >
-      <div
-        style={{
-          display: "grid",
-          gridTemplateColumns: "1fr",
-          gap: "3rem",
-        }}
-        className="project-grid"
-      >
-        {/* ── Visual Side ── */}
+      <div>
+        {/* Header Metadata */}
         <div
-          style={{ order: isEven ? 2 : 1 }}
-          className="project-visual-col"
+          style={{
+            display: "flex",
+            justifyContent: "space-between",
+            alignItems: "center",
+            marginBottom: "1.5rem",
+            flexWrap: "wrap",
+            gap: "0.5rem",
+          }}
         >
-          <div className="project-card-visual">
-            {/* Structured abstract pattern — unique per project */}
-            <svg
-              width="220"
-              height="160"
-              viewBox="0 0 220 160"
-              fill="none"
-              xmlns="http://www.w3.org/2000/svg"
-              aria-hidden="true"
-              style={{ opacity: 0.35 }}
-            >
-              {index % 3 === 0 && (
-                <>
-                  <rect x="20" y="20" width="80" height="80" stroke="var(--border-strong)" strokeWidth="1.5" />
-                  <rect x="60" y="60" width="80" height="80" stroke="var(--accent)" strokeWidth="1.5" />
-                  <line x1="20" y1="20" x2="140" y2="140" stroke="var(--border-strong)" strokeWidth="1" strokeDasharray="4 4" />
-                </>
-              )}
-              {index % 3 === 1 && (
-                <>
-                  <circle cx="80" cy="80" r="60" stroke="var(--border-strong)" strokeWidth="1.5" />
-                  <circle cx="80" cy="80" r="32" stroke="var(--accent)" strokeWidth="1.5" />
-                  <circle cx="80" cy="80" r="8" fill="var(--accent)" opacity="0.4" />
-                  <line x1="20" y1="80" x2="140" y2="80" stroke="var(--border-strong)" strokeWidth="1" />
-                  <line x1="80" y1="20" x2="80" y2="140" stroke="var(--border-strong)" strokeWidth="1" />
-                </>
-              )}
-              {index % 3 === 2 && (
-                <>
-                  <polygon points="110,15 195,145 25,145" stroke="var(--border-strong)" strokeWidth="1.5" fill="none" />
-                  <polygon points="110,55 165,135 55,135" stroke="var(--accent)" strokeWidth="1.5" fill="none" opacity="0.7" />
-                  <circle cx="110" cy="80" r="10" stroke="var(--border-strong)" strokeWidth="1.5" fill="none" />
-                </>
-              )}
-            </svg>
-            <span className="project-card-number">
-              {String(index + 1).padStart(2, "0")}
-            </span>
-          </div>
+          <span className="tech-tag" style={{ color: "var(--accent)" }}>
+            {project.role}
+          </span>
+          <span
+            style={{
+              fontSize: "0.75rem",
+              fontFamily: "monospace",
+              color: "var(--fg-muted)",
+              fontWeight: 600,
+            }}
+          >
+            {project.year}
+          </span>
         </div>
 
-        {/* ── Text Side ── */}
-        <div
-          style={{ order: isEven ? 1 : 2, display: "flex", flexDirection: "column", gap: "2rem" }}
-          className="project-text-col"
+        {/* Title */}
+        <h3
+          style={{
+            fontSize: "1.5rem",
+            fontWeight: 800,
+            color: "var(--fg)",
+            marginBottom: "0.5rem",
+            letterSpacing: "-0.03em",
+          }}
         >
-          {/* Header */}
-          <div>
-            <div style={{ display: "flex", alignItems: "center", gap: "0.75rem", marginBottom: "1rem", flexWrap: "wrap" }}>
-              <span
-                style={{
-                  fontFamily: "var(--font-inter), monospace",
-                  fontSize: "0.6875rem",
-                  fontWeight: 600,
-                  letterSpacing: "0.1em",
-                  textTransform: "uppercase",
-                  color: "var(--fg-muted)",
-                  backgroundColor: "var(--bg-alt)",
-                  padding: "0.25rem 0.6rem",
-                  borderRadius: "100px",
-                  border: "1px solid var(--border)",
-                }}
-              >
-                {project.year}
-              </span>
-              <span
-                style={{
-                  fontFamily: "var(--font-inter), monospace",
-                  fontSize: "0.6875rem",
-                  fontWeight: 600,
-                  letterSpacing: "0.1em",
-                  textTransform: "uppercase",
-                  color: "var(--accent)",
-                }}
-              >
-                {project.role}
-              </span>
-            </div>
+          {project.title}
+        </h3>
+        <p
+          style={{
+            fontSize: "0.9rem",
+            color: "var(--fg-secondary)",
+            marginBottom: "1.75rem",
+            lineHeight: 1.45,
+          }}
+        >
+          {project.subtitle}
+        </p>
 
-            <h3
+        {/* Structured content details */}
+        <div
+          style={{
+            display: "flex",
+            flexDirection: "column",
+            gap: "1.25rem",
+            borderTop: "1px solid var(--border)",
+            paddingTop: "1.5rem",
+            marginBottom: "2rem",
+          }}
+        >
+          <div>
+            <span
               style={{
-                fontSize: "clamp(1.5rem, 3vw, 2.25rem)",
-                fontWeight: 700,
-                letterSpacing: "-0.025em",
+                fontSize: "0.65rem",
+                fontWeight: 800,
+                textTransform: "uppercase",
+                letterSpacing: "0.08em",
                 color: "var(--fg)",
-                lineHeight: 1.1,
-                marginBottom: "0.5rem",
+                display: "block",
+                marginBottom: "0.25rem",
               }}
             >
-              {project.title}
-            </h3>
-            <p style={{ fontSize: "0.9375rem", color: "var(--fg-secondary)", lineHeight: 1.5 }}>
-              {project.subtitle}
+              Challenge
+            </span>
+            <p
+              style={{
+                fontSize: "0.85rem",
+                color: "var(--fg-secondary)",
+                lineHeight: 1.6,
+              }}
+            >
+              {project.challenge}
             </p>
           </div>
-
-          {/* Details */}
-          <div style={{ display: "flex", flexDirection: "column", gap: "1.25rem" }}>
-            {[
-              { label: "Challenge", text: project.challenge },
-              { label: "Approach", text: project.solution },
-              { label: "Outcome", text: project.outcome },
-            ].map(({ label, text }) => (
-              <div key={label}>
-                <p
-                  style={{
-                    fontFamily: "var(--font-inter), monospace",
-                    fontSize: "0.6875rem",
-                    fontWeight: 700,
-                    letterSpacing: "0.12em",
-                    textTransform: "uppercase",
-                    color: "var(--accent)",
-                    marginBottom: "0.4rem",
-                  }}
-                >
-                  {label}
-                </p>
-                <p style={{ fontSize: "0.875rem", lineHeight: 1.75, color: "var(--fg-secondary)", maxWidth: "56ch" }}>
-                  {text}
-                </p>
-              </div>
-            ))}
+          <div>
+            <span
+              style={{
+                fontSize: "0.65rem",
+                fontWeight: 800,
+                textTransform: "uppercase",
+                letterSpacing: "0.08em",
+                color: "var(--fg)",
+                display: "block",
+                marginBottom: "0.25rem",
+              }}
+            >
+              Solution
+            </span>
+            <p
+              style={{
+                fontSize: "0.85rem",
+                color: "var(--fg-secondary)",
+                lineHeight: 1.6,
+              }}
+            >
+              {project.solution}
+            </p>
           </div>
-
-          {/* Tech Tags */}
-          <div style={{ display: "flex", flexWrap: "wrap", gap: "0.4rem" }}>
-            {project.tech.map((t) => (
-              <span key={t} className="tech-tag">{t}</span>
-            ))}
-          </div>
-
-          {/* Links */}
-          {project.links.length > 0 && (
-            <div style={{ display: "flex", gap: "1.5rem" }}>
-              {project.links.map((link) => (
-                <a
-                  key={link.label}
-                  href={link.url}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  style={{
-                    display: "inline-flex",
-                    alignItems: "center",
-                    gap: "0.4rem",
-                    fontSize: "0.875rem",
-                    fontWeight: 600,
-                    color: "var(--accent)",
-                    transition: "opacity 0.2s ease",
-                  }}
-                >
-                  {link.label}
-                  <span aria-hidden="true">→</span>
-                </a>
-              ))}
-            </div>
-          )}
         </div>
+      </div>
+
+      <div>
+        {/* Tech tags */}
+        <div style={{ display: "flex", flexWrap: "wrap", gap: "0.4rem", marginBottom: "1.5rem" }}>
+          {project.tech.map((t) => (
+            <span key={t} className="tech-tag" style={{ fontSize: "0.6875rem" }}>
+              {t}
+            </span>
+          ))}
+        </div>
+
+        {/* Project links */}
+        {project.links.length > 0 && (
+          <div style={{ display: "flex", gap: "1rem", borderTop: "1px solid var(--border)", paddingTop: "1.25rem" }}>
+            {project.links.map((link) => (
+              <a
+                key={link.label}
+                href={link.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                style={{
+                  fontSize: "0.8rem",
+                  fontWeight: 700,
+                  color: "var(--accent)",
+                  display: "inline-flex",
+                  alignItems: "center",
+                  gap: "0.25rem",
+                }}
+              >
+                {link.label}
+                <span aria-hidden="true">→</span>
+              </a>
+            ))}
+          </div>
+        )}
       </div>
     </motion.article>
   );

@@ -19,23 +19,27 @@ export function About() {
           style={{
             display: "grid",
             gridTemplateColumns: "1fr",
-            gap: "4rem",
+            gap: "1.5rem",
           }}
           className="about-grid"
         >
-          {/* Bio */}
+          {/* Main Bio Bento Card */}
           <motion.div
             variants={staggerContainer}
             initial="hidden"
             whileInView="visible"
             viewport={{ once: true, margin: "-80px" }}
+            className="bento-card"
+            style={{
+              padding: "3rem 2.5rem",
+            }}
           >
             <motion.h2
               variants={fadeUp}
               style={{
-                fontSize: "clamp(2rem, 5vw, 3.75rem)",
-                fontWeight: 700,
-                letterSpacing: "-0.03em",
+                fontSize: "clamp(2rem, 4vw, 3rem)",
+                fontWeight: 850,
+                letterSpacing: "-0.04em",
                 lineHeight: 1.1,
                 color: "var(--fg)",
                 marginBottom: "2.5rem",
@@ -44,28 +48,25 @@ export function About() {
               {personal.aboutHeading.line1}
               <br />
               {personal.aboutHeading.line2}{" "}
-              <em
+              <span
                 style={{
-                  fontFamily: "var(--font-serif)",
-                  fontStyle: "italic",
-                  fontWeight: 400,
                   color: "var(--accent)",
                 }}
               >
                 {personal.aboutHeading.italic}
-              </em>
+              </span>
             </motion.h2>
 
-            <div style={{ display: "flex", flexDirection: "column", gap: "1.25rem" }}>
+            <div style={{ display: "flex", flexDirection: "column", gap: "1.5rem" }}>
               {personal.bio.map((paragraph, i) => (
                 <motion.p
                   key={i}
                   variants={fadeUp}
                   style={{
                     fontSize: "1rem",
-                    lineHeight: 1.85,
+                    lineHeight: 1.75,
                     color: "var(--fg-secondary)",
-                    maxWidth: "60ch",
+                    maxWidth: "65ch",
                   }}
                 >
                   {paragraph}
@@ -74,87 +75,73 @@ export function About() {
             </div>
 
             {linkedinUrl !== "#" && (
-              <motion.div variants={fadeUp} style={{ marginTop: "2.5rem" }}>
-                <a
-                  href={linkedinUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  style={{
-                    display: "inline-flex",
-                    alignItems: "center",
-                    gap: "0.5rem",
-                    fontSize: "0.9375rem",
-                    fontWeight: 600,
-                    color: "var(--accent)",
-                    transition: "opacity 0.2s ease",
-                  }}
-                >
-                  View LinkedIn profile
-                  <span aria-hidden="true">→</span>
+              <motion.div variants={fadeUp} style={{ marginTop: "3rem" }}>
+                <a href={linkedinUrl} target="_blank" rel="noopener noreferrer" className="btn-primary">
+                  View LinkedIn profile <span aria-hidden="true">→</span>
                 </a>
               </motion.div>
             )}
           </motion.div>
 
-          {/* Stats + Certs sidebar */}
+          {/* Details & Info Sidebar */}
           <motion.aside
             variants={staggerContainer}
             initial="hidden"
             whileInView="visible"
             viewport={{ once: true, margin: "-20px" }}
-            aria-label="Quick stats"
+            style={{
+              display: "grid",
+              gridTemplateColumns: "1fr",
+              gap: "1.5rem",
+            }}
+            className="about-sidebar-grid"
           >
-            {/* Stats */}
+            {/* Stats Card */}
             <div
+              className="bento-card"
               style={{
                 display: "grid",
                 gridTemplateColumns: "repeat(3, 1fr)",
-                borderTop: "1px solid var(--border)",
-                borderLeft: "1px solid var(--border)",
-                marginBottom: "2.5rem",
+                gap: "1rem",
+                textAlign: "center",
               }}
-              className="stats-grid"
             >
               {personal.stats.map((stat, i) => (
-                <motion.div
-                  key={i}
-                  variants={fadeIn}
-                  style={{
-                    padding: "1.75rem 1.5rem",
-                    borderRight: "1px solid var(--border)",
-                    borderBottom: "1px solid var(--border)",
-                  }}
-                >
-                  <span className="stat-value">{stat.value}</span>
+                <motion.div key={i} variants={fadeIn}>
+                  <span className="stat-value" style={{ color: "var(--accent)" }}>
+                    {stat.value}
+                  </span>
                   <span className="stat-label">{stat.label}</span>
                 </motion.div>
               ))}
             </div>
 
-            {/* Location + Certifications */}
+            {/* Meta Info (Location & Credentials) */}
             <div
+              className="bento-card"
               style={{
-                display: "grid",
-                gridTemplateColumns: "1fr",
+                display: "flex",
+                flexDirection: "column",
                 gap: "2rem",
+                background: "var(--bg-alt)",
               }}
-              className="about-meta-grid"
             >
               <motion.div variants={fadeIn}>
                 <p
                   style={{
-                    fontFamily: "var(--font-inter), monospace",
-                    fontSize: "0.6875rem",
+                    fontSize: "0.75rem",
                     fontWeight: 700,
-                    letterSpacing: "0.12em",
+                    letterSpacing: "0.05em",
                     textTransform: "uppercase",
-                    color: "var(--fg-muted)",
-                    marginBottom: "0.6rem",
+                    color: "var(--fg)",
+                    borderBottom: "1px solid var(--border-strong)",
+                    paddingBottom: "0.5rem",
+                    marginBottom: "0.75rem",
                   }}
                 >
                   Location
                 </p>
-                <p style={{ fontSize: "0.9375rem", color: "var(--fg-secondary)" }}>
+                <p style={{ fontSize: "0.95rem", color: "var(--fg-secondary)", fontWeight: 500 }}>
                   {personal.location}
                 </p>
               </motion.div>
@@ -163,28 +150,38 @@ export function About() {
                 <motion.div variants={fadeIn}>
                   <p
                     style={{
-                      fontFamily: "var(--font-inter), monospace",
-                      fontSize: "0.6875rem",
+                      fontSize: "0.75rem",
                       fontWeight: 700,
-                      letterSpacing: "0.12em",
+                      letterSpacing: "0.05em",
                       textTransform: "uppercase",
-                      color: "var(--fg-muted)",
+                      color: "var(--fg)",
+                      borderBottom: "1px solid var(--border-strong)",
+                      paddingBottom: "0.5rem",
                       marginBottom: "0.75rem",
                     }}
                   >
                     Certifications
                   </p>
-                  <ul style={{ listStyle: "none", display: "flex", flexDirection: "column", gap: "0.4rem" }}>
+                  <ul style={{ listStyle: "none", display: "flex", flexDirection: "column", gap: "0.5rem" }}>
                     {certifications.map((cert) => (
                       <li
                         key={cert}
                         style={{
-                          fontSize: "0.875rem",
+                          fontSize: "0.85rem",
                           color: "var(--fg-secondary)",
-                          paddingLeft: "0.75rem",
-                          borderLeft: "2px solid var(--border-strong)",
+                          display: "flex",
+                          alignItems: "center",
+                          gap: "0.5rem",
                         }}
                       >
+                        <span
+                          style={{
+                            width: "4px",
+                            height: "4px",
+                            borderRadius: "50%",
+                            background: "var(--accent)",
+                          }}
+                        />
                         {cert}
                       </li>
                     ))}
