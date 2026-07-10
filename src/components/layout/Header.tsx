@@ -16,16 +16,16 @@ export function Header() {
   const [menuOpen, setMenuOpen] = useState(false);
   const { scrollY } = useScroll();
 
-  // Match the slate-50 background of the bento theme (RGB: 248, 250, 252)
+  // Match the dark background (RGB: 3, 7, 18)
   const headerBg = useTransform(
     scrollY,
     [0, 80],
-    ["rgba(248, 250, 252, 0)", "rgba(248, 250, 252, 0.95)"]
+    ["rgba(3, 7, 18, 0)", "rgba(3, 7, 18, 0.85)"]
   );
   const headerBorder = useTransform(
     scrollY,
     [0, 80],
-    ["rgba(226, 232, 240, 0)", "rgba(226, 232, 240, 1)"]
+    ["rgba(255, 255, 255, 0)", "rgba(255, 255, 255, 0.06)"]
   );
 
   return (
@@ -58,7 +58,7 @@ export function Header() {
                 height: "1.75rem",
                 borderRadius: "6px",
                 background: "var(--fg)",
-                color: "var(--bg-card)",
+                color: "#030712",
                 display: "flex",
                 alignItems: "center",
                 justifyContent: "center",
