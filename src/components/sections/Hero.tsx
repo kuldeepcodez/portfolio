@@ -90,7 +90,7 @@ export function Hero() {
                 textTransform: "uppercase",
                 marginBottom: "2rem",
               }}>
-                4+ yrs exp
+                4 yrs exp
               </p>
 
               {/* Tagline */}

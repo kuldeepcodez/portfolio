@@ -9,7 +9,7 @@
 export const personal = {
   name: "Kuldeep Kumar",
   initials: "KK",
-  role: "Software Developer",
+  role: "Full Stack Developer",
   tagline: "I build full-stack systems that ship reliably and scale without drama.",
   location: "Mohali, Punjab, India",
   email: "kuldeepcodez@gmail.com",
@@ -18,12 +18,12 @@ export const personal = {
   // View counter key for countapi.mileshilliard.com
   counterKey: "kuldeepcodez-portfolio",
   bio: [
-    "I'm a software developer at enAct eServices, where I've spent the last four years building and shipping full-stack systems independently — from RESTful APIs and cloud infrastructure to frontend applications in React and Angular.",
+    "I'm a software developer at enAct eServices, where I've spent the last four years building and shipping full-stack systems independently — from RESTful APIs and cloud infrastructure to frontend applications in React.",
     "My work lives across the backend-to-deployment spectrum. I've built payment integrations with Stripe, real-time communication systems with Twilio, IoT backends, and multi-tenant SaaS platforms — often as the sole developer responsible for both conception and delivery.",
     "I take quality seriously. Security, performance, and clean architecture aren't checkboxes for me — they're the baseline. I write code I'm comfortable defending in a code review a year later.",
   ],
   stats: [
-    { label: "Years in industry", value: "4+" },
+    { label: "Years in industry", value: "4" },
     { label: "Projects shipped", value: "15+" },
     { label: "Systems in production", value: "10+" },
   ],
@@ -65,11 +65,11 @@ export const projects: Project[] = [
   {
     id: "snf-inout",
     title: "SNF Inout",
-    subtitle: "Real-time facility entrance and exit tracking system",
+    subtitle: "Real-time fruit container in/out movement tracking system",
     role: "Full-Stack Developer & DevOps (Solo)",
     year: "2024–Present",
     challenge:
-      "Design and build a secure, real-time check-in and check-out management system for facility operations, allowing seamless tracking of personnel movements.",
+      "Design and build a secure, real-time tracking system to monitor fruit container movements (in and out) for facility operations at S&F Produce Group, ensuring accurate inventory flow and traceability.",
     solution:
       "Architected the backend with Laravel, leveraging its robust authentication and request handling. Built the user interface in React.js for high responsiveness. Set up, deployed, and managed the complete application infrastructure and DevOps pipelines on AWS.",
     outcome:
@@ -84,7 +84,7 @@ export const projects: Project[] = [
     role: "Full-Stack Developer & DevOps (Solo)",
     year: "2024–Present",
     challenge:
-      "Develop a reliable warehouse inventory management application to track material flow, stock levels, and storage locations with strong data integrity.",
+      "Develop a reliable warehouse inventory management application for S&F Produce Group to track material flow, stock levels, and storage locations with strong data integrity.",
     solution:
       "Constructed a database-backed inventory log on Laravel APIs, paired with a React.js interface for quick staff operations. Managed the deployment architecture on AWS and established continuous delivery pipelines.",
     outcome:
@@ -116,24 +116,24 @@ export const projects: Project[] = [
     challenge:
       "Build a full communication platform integrating Twilio's voice calling and SMS APIs — handling call routing, message queuing, delivery status tracking, and webhook event processing reliably at scale.",
     solution:
-      "Designed a NestJS-based event-driven backend that handles Twilio webhooks idempotently. Built robust retry logic and status reconciliation to handle the edge cases Twilio's async model creates. Also provided Twilio-related support to the Bonzo product team.",
+      "Designed a Node.js event-driven backend that handles Twilio webhooks idempotently. Built robust retry logic and status reconciliation to handle the edge cases Twilio's async model creates.",
     outcome:
-      "All project milestones completed. System handles live call and SMS traffic in production. The Bonzo integration also went live.",
-    tech: ["Node.js", "NestJS", "Twilio", "MySQL"],
+      "All project milestones completed. System handles live call and SMS traffic in production.",
+    tech: ["Node.js", "Twilio", "MySQL"],
     links: [],
   },
   {
     id: "btg-global",
     title: "BTG Global",
-    subtitle: "Long-running enterprise platform — ongoing support",
+    subtitle: "Enterprise dental staffing platform — connecting dental professionals with dental offices",
     role: "Backend Developer",
     year: "2022–Present",
     challenge:
-      "Maintain and extend a live enterprise platform over multiple years — balancing new feature delivery against the risk of regressions in a production system that clients depend on daily.",
+      "Maintain and continuously enhance a live enterprise dental staffing platform used by dental offices and professionals for temporary and permanent placements — balancing new feature delivery against zero-disruption stability over 3+ years.",
     solution:
-      "Built familiarity with the codebase incrementally, introduced structured debugging processes, and established a pattern of thorough manual testing before any production push. Prioritised backward compatibility in all changes.",
+      "Developed and delivered new features, enhancements, and production fixes across the platform. Designed and optimised backend functionality, database queries, and application workflows to improve performance. Investigated and resolved production issues with minimal user disruption. Collaborated with stakeholders throughout the full development lifecycle.",
     outcome:
-      "System has remained live and stable across 3+ years of continuous support and incremental feature development.",
+      "Production system maintained for 3+ years with consistent feature delivery and zero major production incidents attributable to my changes.",
     tech: ["PHP", "Laravel", "MySQL", "AWS", "Linux"],
     links: [{ label: "Live Site", url: "https://btgglobal.ca" }],
   },
@@ -167,6 +167,21 @@ export const projects: Project[] = [
     tech: ["PHP", "Laravel", "Node.js", "MySQL", "Angular"],
     links: [{ label: "Live Site", url: "https://www.tpcreconcars.com.my/" }],
   },
+  {
+    id: "task-runner",
+    title: "Task Runner",
+    subtitle: "On-demand handyman services marketplace — Germany client",
+    role: "Individual Developer (enAct eServices)",
+    year: "2023–2024",
+    challenge:
+      "Build a platform that connects users with local handymen for on-demand tasks and services — similar to a handyman marketplace — for a Germany-based client with an existing developer team.",
+    solution:
+      "Worked as the individual developer representing enAct, directly embedded with the Germany client team. Handled daily meetings with the client and their in-house developers, managed technical communication, and delivered features aligned with their roadmap. Maintained clear documentation and ensured smooth cross-team coordination across time zones.",
+    outcome:
+      "Features delivered on schedule with consistent client satisfaction. Established strong working relationship with the Germany team through reliable communication and quality delivery.",
+    tech: ["Node.js", "React.js", "MySQL"],
+    links: [{ label: "Live Site", url: "https://taskrunner.de/" }],
+  },
 ];
 
 // ============================================================
@@ -190,7 +205,7 @@ export const experiences: Experience[] = [
     period: "Sep 2022 — Present",
     type: "Full-time",
     description:
-      "Four years of independent, full-stack delivery across 15+ projects in a professional services environment. Started as a PHP developer and progressively expanded into Node.js, NestJS, Angular, React, AWS infrastructure, Docker, and CI/CD — largely through necessity and curiosity. Most projects were owned solo, which built strong habits around system design, debugging, and client communication. Currently supporting multiple live platforms in production.",
+      "Four years of independent, full-stack delivery across 15+ projects in a professional services environment. Started as a PHP developer and progressively expanded into Node.js, Sequelize, JWT, Firebase, React, AWS infrastructure, Docker, and CI/CD — largely through necessity and curiosity. Most projects were owned solo, which built strong habits around system design, debugging, and client communication. Currently supporting multiple live platforms in production.",
   },
   {
     id: "omninos",
@@ -213,14 +228,16 @@ export const skills: Record<string, string[]> = {
     "PHP",
     "Laravel",
     "Node.js",
-    "NestJS",
+    "Sequelize",
     "REST APIs",
+    "JWT",
+    "Firebase",
+    "OpenAI API",
     "Twilio",
     "Stripe",
     "WebSockets",
   ],
   Frontend: [
-    "Angular",
     "React.js",
     "JavaScript",
     "HTML / CSS",
@@ -230,9 +247,6 @@ export const skills: Record<string, string[]> = {
     "AWS",
     "Linux",
     "Docker",
-    "Kubernetes",
-    "Ansible",
-    "Terraform",
     "Apache",
     "CI/CD",
   ],
@@ -245,6 +259,9 @@ export const skills: Record<string, string[]> = {
     "Git",
     "VS Code",
     "Postman",
+    "Cursor",
+    "Antigravity",
+    "Claude",
   ],
 };
 
@@ -282,9 +299,7 @@ export const education = [
 // ============================================================
 
 export const certifications = [
-  "AI For Everyone",
   "Frontend Fundamentals",
-  "Learning Python",
   "Learning SQL Programming",
-  "Python Object-Oriented Programming",
+  "Learning Python",
 ];
