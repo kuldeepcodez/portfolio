@@ -16,13 +16,13 @@ const nextConfig: NextConfig = {
   devIndicators: false,
   async redirects() {
     return [
-      { source: "/cv", has: mainHost, destination: cvUrl, permanent: false },
-      { source: "/cv", has: cvHost, destination: "/", permanent: false },
+      { source: "/cv", has: mainHost, destination: cvUrl, permanent: true },
+      { source: "/cv", has: cvHost, destination: "/", permanent: true },
       {
         source: "/privacy",
         has: cvHost,
         destination: `${siteUrl}/privacy`,
-        permanent: false,
+        permanent: true,
       },
     ];
   },

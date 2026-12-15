@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
 import { business, cvUrl, services, steps, workTypes } from "@/lib/business";
+import { JsonLd } from "@/components/ui/JsonLd";
+import { businessJsonLd } from "@/lib/structuredData";
 import styles from "@/components/business/business.module.css";
 
 export const metadata: Metadata = {
@@ -11,6 +13,7 @@ const mailto = `mailto:${business.email}?subject=${encodeURIComponent("Project e
 export default function BusinessHome() {
   return (
     <>
+      <JsonLd data={businessJsonLd} />
       <section className={styles.hero}>
         <div className="glow-orb glow-orb-1" />
         <div className="glow-orb glow-orb-2" />

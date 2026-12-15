@@ -180,7 +180,7 @@ export function Hero() {
               }}>
                 <Image
                   src="/developer_avatar.jpeg"
-                  alt={personal.name}
+                  alt={`${personal.name}, ${personal.role.toLowerCase()}, working at a laptop`}
                   width={592}
                   height={592}
                   sizes="(max-width: 477px) 88vw, 420px"
