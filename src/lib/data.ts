@@ -13,7 +13,7 @@ export const personal = {
   tagline: "I build full-stack systems that ship reliably and scale without drama.",
   location: "Mohali, Punjab, India",
   email: "kuldeepcodez@gmail.com",
-  website: "kuldeepcodez.com",
+  website: "cv.kuldeepcodez.com",
   availableForWork: false,
   // View counter key for countapi.mileshilliard.com
   counterKey: "kuldeepcodez-portfolio",
