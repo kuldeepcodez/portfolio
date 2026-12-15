@@ -34,62 +34,90 @@ export const services = [
   {
     title: "Android apps",
     description:
-      "For your customers or your staff, from the first screen to the Google Play listing.",
+      "Apps for your customers or your staff, from the first screen to the Google Play listing.",
   },
   {
-    title: "Web software",
+    title: "Web applications",
     description:
-      "Stock systems, dashboards and customer portals that open in any browser.",
+      "Dashboards, portals and internal tools that replace spreadsheets and paper registers.",
   },
   {
     title: "Business websites",
     description:
-      "A site that loads fast, says what you do and makes it easy to contact you.",
+      "Fast, clear sites that explain what you do and make it easy to contact you.",
   },
   {
-    title: "Backends and integrations",
+    title: "Backend and APIs",
     description:
-      "Databases, logins and APIs, connected to payments, SMS or phone calls.",
+      "The database, logins and business rules behind an app, including payments, SMS and calls.",
   },
   {
-    title: "Hosting",
+    title: "Hosting and deployment",
     description:
-      "Setting up servers, releasing updates and moving older systems to the cloud.",
+      "Server setup, releases and moving an existing system to the cloud.",
   },
   {
-    title: "Support",
+    title: "Maintenance and support",
     description:
-      "Fixes and new features for software you already have, even if someone else built it.",
+      "Bug fixes, updates and new features for software you already have, even if someone else built it.",
   },
 ];
 
 // Categories only: no client names and no claims about past projects.
 export const workTypes = [
-  { title: "Stock and warehouse", description: "Goods in, goods out, what's left and where it is." },
-  { title: "Booking and staffing", description: "Shifts, appointments and who is free to take them." },
-  { title: "Marketplaces", description: "Buyers, sellers, orders and payouts." },
-  { title: "Billing", description: "Online payments, subscriptions and invoices." },
-  { title: "Calls and SMS", description: "Alerts, call routing and delivery reports." },
-  { title: "Accounts", description: "Expenses, budgets and monthly reports." },
-  { title: "Music and media", description: "Libraries, playlists and listener accounts." },
-  { title: "Connected devices", description: "Readings from machines, shown as they arrive." },
+  {
+    title: "Stock and warehouse",
+    description: "Goods in and out, stock levels, storage locations.",
+  },
+  {
+    title: "Booking and staffing",
+    description: "Shifts, appointments, matching people to jobs.",
+  },
+  {
+    title: "Marketplaces",
+    description: "Buyers and sellers, listings, orders, payouts.",
+  },
+  {
+    title: "Payments and billing",
+    description: "Online checkout, subscriptions, invoices.",
+  },
+  {
+    title: "Calls and messaging",
+    description: "SMS alerts, call routing, delivery tracking.",
+  },
+  {
+    title: "Finance tracking",
+    description: "Expenses, budgets, reports.",
+  },
+  {
+    title: "Media and streaming",
+    description: "Audio libraries, playlists, user accounts.",
+  },
+  {
+    title: "Connected devices",
+    description: "Collecting device data and showing it live.",
+  },
 ];
 
 export const steps = [
   {
-    title: "You tell me the problem.",
-    description: "A few lines by email is enough. A photo of the register helps.",
+    title: "Tell me the problem",
+    description:
+      "Send a few lines about your business and what you need. You don't need a technical brief.",
   },
   {
-    title: "We agree what gets built.",
-    description: "You know the cost and the time before any work starts.",
+    title: "Agree the plan",
+    description:
+      "We settle what gets built, what it costs and how long it takes before any work starts.",
   },
   {
-    title: "You try it while I build it.",
-    description: "You use early versions, so changes are still easy to make.",
+    title: "See it as it's built",
+    description:
+      "You try working versions along the way, so changes happen early.",
   },
   {
-    title: "It goes live.",
-    description: "If you want me to look after it, we agree that separately.",
+    title: "Launch and look after it",
+    description:
+      "I put it live. If you want ongoing support, we agree that separately.",
   },
 ];

@@ -28,11 +28,7 @@ const nextConfig: NextConfig = {
   },
   async rewrites() {
     return {
-      beforeFiles: [
-        { source: "/", has: cvHost, destination: "/cv" },
-        // Each site has its own icon, including for requests to /favicon.ico.
-        { source: "/favicon.ico", has: cvHost, destination: "/favicon-cv.ico" },
-      ],
+      beforeFiles: [{ source: "/", has: cvHost, destination: "/cv" }],
       afterFiles: [],
       fallback: [],
     };

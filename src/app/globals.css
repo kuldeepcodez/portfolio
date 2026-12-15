@@ -1,88 +1,425 @@
 @import "tailwindcss";
 
-/* Both sites share these. The look comes from a shop's stock register:
-   red cloth cover, white ruled paper, ballpoint blue. */
+/* ============================================================
+   Design Tokens - Premium Dark Glassmorphism
+   ============================================================ */
 :root {
-  color-scheme: light;
-  --red: #c2181f;
-  --blue: #1f3a9c;
-  --ink: #17204a;
-  --ink-soft: #465079;
-  --rule: #b5cbe4;
-  --paper: #ffffff;
+  --bg: #030712;          /* Deep Slate 950 */
+  --bg-alt: #090d16;      /* Slate 900/950 variant */
+  --bg-card: rgba(15, 23, 42, 0.45); /* Translucent dark slate */
+  --fg: #f8fafc;          /* Slate 50 - bright contrast text */
+  --fg-secondary: #cbd5e1;/* Slate 300 - readable text */
+  --fg-muted: #94a3b8;    /* Slate 400 */
+  --accent: #f97316;      /* Vibrant Neon Orange */
+  --accent-light: rgba(249, 115, 22, 0.1);
+  --border: rgba(255, 255, 255, 0.06); /* Ultra-fine borders */
+  --border-strong: rgba(255, 255, 255, 0.15);
+  --radius: 16px;
+  --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.5);
+  --shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.3), 0 2px 4px -2px rgba(0, 0, 0, 0.3);
+  --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.5), 0 4px 6px -4px rgba(0, 0, 0, 0.5);
+  --shadow-xl: 0 20px 25px -5px rgba(0, 0, 0, 0.7), 0 8px 10px -6px rgba(0, 0, 0, 0.7);
+}
+
+/* ============================================================
+   Base Reset
+   ============================================================ */
+*, *::before, *::after {
+  box-sizing: border-box;
 }
 
 html {
   scroll-behavior: smooth;
-  scroll-padding-top: 1.5rem;
-  -webkit-text-size-adjust: 100%;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+  background-color: var(--bg);
 }
 
 @media (prefers-reduced-motion: reduce) {
-  html {
-    scroll-behavior: auto;
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
   }
 }
 
 body {
-  background: var(--paper);
-  color: var(--ink);
-  font-family: var(--font-anek), "Segoe UI", sans-serif;
-  font-size: 1.125rem;
-  line-height: 1.5;
+  background-color: var(--bg);
+  background-image: radial-gradient(circle at 50% 0%, rgba(30, 41, 59, 0.4) 0%, transparent 60%);
+  color: var(--fg);
+  font-family: var(--font-inter), system-ui, -apple-system, sans-serif;
+  font-size: 14px;
+  line-height: 1.6;
+  min-height: 100dvh;
 }
 
-h1,
-h2 {
+/* ============================================================
+   Typography
+   ============================================================ */
+h1, h2, h3, h4, h5, h6 {
+  line-height: 1.15;
+  letter-spacing: -0.03em;
   font-weight: 800;
-  font-stretch: 78%;
-  line-height: 1;
-  letter-spacing: -0.015em;
-  text-wrap: balance;
+  color: var(--fg);
 }
 
-h2 {
-  font-size: clamp(2.25rem, 5vw, 3.5rem);
-}
-
-p,
-dd {
-  text-wrap: pretty;
-}
-
-h3 {
-  font-size: 1.375rem;
-  font-weight: 700;
-  line-height: 1.2;
+p {
+  line-height: 1.65;
+  color: var(--fg-secondary);
 }
 
 a {
-  text-underline-offset: 0.2em;
+  color: inherit;
+  text-decoration: none;
 }
 
-:focus-visible {
-  outline: 3px solid currentColor;
-  outline-offset: 3px;
-}
-
+/* ============================================================
+   Layout Utilities
+   ============================================================ */
 .container {
   width: 100%;
-  max-width: 76rem;
+  max-width: 1200px;
   margin-inline: auto;
   padding-inline: clamp(1.25rem, 5vw, 3.5rem);
 }
 
-.button {
-  display: inline-block;
-  padding: 0.8rem 1.4rem 0.7rem;
-  border-radius: 4px;
-  background: var(--paper);
-  color: var(--ink);
-  font-weight: 700;
-  line-height: 1.3;
+.section {
+  padding-block: clamp(4rem, 8vw, 7rem);
 }
 
-.button:hover {
-  background: var(--ink);
-  color: var(--paper);
+.section-divider {
+  border: none;
+  border-top: 1px solid var(--border);
+}
+
+/* ============================================================
+   Bento Grid Card Base
+   ============================================================ */
+.bento-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 2.25rem;
+  transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+  box-shadow: var(--shadow-sm);
+  position: relative;
+  overflow: hidden;
+  backdrop-filter: blur(12px);
+}
+
+.bento-card:hover {
+  transform: translateY(-4px);
+  border-color: rgba(249, 115, 22, 0.35);
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.4), 0 0 20px rgba(249, 115, 22, 0.06);
+}
+
+/* Decorative dot grid background for bento cards */
+.bento-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: radial-gradient(rgba(255, 255, 255, 0.04) 1px, transparent 1px);
+  background-size: 16px 16px;
+  opacity: 0.8;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.bento-card > * {
+  position: relative;
+  z-index: 1;
+}
+
+/* ============================================================
+   Skill Tag Pill
+   ============================================================ */
+.skill-tag {
+  display: inline-block;
+  padding: 0.45rem 0.85rem;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  background-color: rgba(255, 255, 255, 0.02);
+  color: var(--fg-secondary);
+  font-family: var(--font-inter), sans-serif;
+  font-size: 0.75rem;
+  font-weight: 600;
+  line-height: 1;
+  white-space: nowrap;
+  transition: all 0.2s ease;
+  backdrop-filter: blur(4px);
+}
+
+.skill-tag:hover {
+  background-color: var(--accent);
+  border-color: var(--accent);
+  color: #ffffff;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 15px rgba(249, 115, 22, 0.35);
+}
+
+/* Category header for skills */
+.skill-category-label {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-family: var(--font-inter), sans-serif;
+  font-size: 0.8rem;
+  font-weight: 800;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--fg);
+  margin-bottom: 1.25rem;
+  border-bottom: 2px solid var(--border);
+  padding-bottom: 0.5rem;
+}
+
+/* ============================================================
+   Section Eyebrow Label
+   ============================================================ */
+.eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 1.5rem;
+}
+
+.eyebrow-index {
+  font-family: var(--font-inter), monospace;
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: var(--accent);
+}
+
+.eyebrow-line {
+  width: 1.25rem;
+  height: 3px;
+  background: var(--accent);
+  border-radius: 4px;
+}
+
+.eyebrow-label {
+  font-family: var(--font-inter), sans-serif;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--fg-muted);
+}
+
+/* ============================================================
+   Tech tags & Badges
+   ============================================================ */
+.tech-tag {
+  display: inline-block;
+  padding: 0.25rem 0.6rem;
+  border-radius: 6px;
+  background-color: var(--bg-alt);
+  color: var(--fg-secondary);
+  font-family: var(--font-inter), sans-serif;
+  font-size: 0.7rem;
+  font-weight: 700;
+  border: 1px solid var(--border);
+  white-space: nowrap;
+}
+
+.exp-type-badge {
+  display: inline-block;
+  padding: 0.25rem 0.6rem;
+  border-radius: 6px;
+  background-color: var(--accent-light);
+  color: var(--accent);
+  font-family: var(--font-inter), sans-serif;
+  font-size: 0.65rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  margin-top: 0.25rem;
+}
+
+/* ============================================================
+   Stats Grid
+   ============================================================ */
+.stat-value {
+  font-size: 2.75rem;
+  font-weight: 900;
+  color: var(--fg);
+  line-height: 1;
+  letter-spacing: -0.04em;
+  display: block;
+  margin-bottom: 0.25rem;
+}
+
+.stat-label {
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--fg-muted);
+}
+
+/* ============================================================
+   Slick Tech Buttons
+   ============================================================ */
+.btn-primary {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  padding: 0.85rem 1.8rem;
+  font-family: var(--font-inter), sans-serif;
+  font-size: 0.82rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  background: var(--accent);
+  color: #ffffff;
+  border-radius: 10px;
+  border: none;
+  cursor: pointer;
+  position: relative;
+  overflow: hidden;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  box-shadow: 0 4px 20px rgba(249, 115, 22, 0.35);
+}
+
+.btn-primary::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, rgba(255,255,255,0.15) 0%, transparent 60%);
+  opacity: 1;
+}
+
+.btn-primary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 28px rgba(249, 115, 22, 0.5);
+}
+
+.btn-secondary {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  padding: 0.85rem 1.8rem;
+  font-family: var(--font-inter), sans-serif;
+  font-size: 0.82rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  border: 1.5px solid rgba(255, 255, 255, 0.14);
+  background: rgba(255, 255, 255, 0.04);
+  color: var(--fg);
+  border-radius: 10px;
+  cursor: pointer;
+  backdrop-filter: blur(6px);
+  transition: border-color 0.2s ease, background 0.2s ease, transform 0.2s ease;
+}
+
+.btn-secondary:hover {
+  border-color: rgba(249, 115, 22, 0.45);
+  background: rgba(249, 115, 22, 0.07);
+  color: var(--accent);
+  transform: translateY(-2px);
+}
+
+/* ============================================================
+   Scrollbar
+   ============================================================ */
+::-webkit-scrollbar { width: 8px; }
+::-webkit-scrollbar-track { background: var(--bg); }
+::-webkit-scrollbar-thumb {
+  background: var(--border-strong);
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--fg-muted);
+}
+
+/* ============================================================
+   Floating Corner Elements
+   ============================================================ */
+.floating-left-views {
+  position: fixed;
+  bottom: 1.5rem;
+  left: 1.5rem;
+  z-index: 50;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.5rem 1rem;
+  background: rgba(15, 23, 42, 0.75);
+  border: 1px solid var(--border);
+  border-radius: 100px;
+  box-shadow: var(--shadow-xl);
+  font-family: var(--font-inter), sans-serif;
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--fg-secondary);
+  pointer-events: auto;
+  backdrop-filter: blur(8px);
+}
+
+/* ============================================================
+   Bento Responsive Grid Layouts
+   ============================================================ */
+@media (min-width: 768px) {
+  .hero-split-grid {
+    grid-template-columns: 1.3fr 1fr !important;
+    gap: 4rem !important;
+  }
+  .projects-bento-grid {
+    grid-template-columns: 1fr 1fr !important;
+    gap: 2rem !important;
+  }
+  .experience-bento-grid {
+    grid-template-columns: 1.2fr 0.8fr !important;
+    gap: 2rem !important;
+  }
+}
+
+@media (min-width: 992px) {
+  .about-grid {
+    grid-template-columns: 1.4fr 0.8fr !important;
+    gap: 2rem !important;
+  }
+}
+
+@media (min-width: 600px) {
+  .timeline-grid {
+    grid-template-columns: 180px 1fr !important;
+  }
+}
+
+/* From 768px the education card is a narrow column, so it stays stacked. */
+@media (min-width: 600px) and (max-width: 767px) {
+  .education-item-grid {
+    grid-template-columns: 180px 1fr !important;
+  }
+}
+
+/* ============================================================
+   Mesh Gradients & Glow Orbs
+   ============================================================ */
+.glow-orb {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(130px);
+  z-index: 0;
+  opacity: 0.12;
+  pointer-events: none;
+  mix-blend-mode: screen;
+}
+.glow-orb-1 {
+  top: -10%;
+  left: 5%;
+  width: 450px;
+  height: 450px;
+  background: radial-gradient(circle, var(--accent) 0%, transparent 80%);
+}
+.glow-orb-2 {
+  top: 25%;
+  right: -5%;
+  width: 550px;
+  height: 550px;
+  background: radial-gradient(circle, #4f46e5 0%, transparent 80%);
 }

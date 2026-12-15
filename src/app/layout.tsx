@@ -1,13 +1,20 @@
 import type { Metadata } from "next";
-import { Anek_Latin } from "next/font/google";
+import { Inter } from "next/font/google";
+import { Instrument_Serif } from "next/font/google";
 import "./globals.css";
 import { siteUrl } from "@/lib/business";
 import { Chatbot } from "@/components/ui/Chatbot";
 
-const anek = Anek_Latin({
+const inter = Inter({
   subsets: ["latin"],
-  axes: ["wdth"],
-  variable: "--font-anek",
+  variable: "--font-inter",
+  display: "swap",
+});
+
+const instrumentSerif = Instrument_Serif({
+  subsets: ["latin"],
+  weight: "400",
+  variable: "--font-serif",
   display: "swap",
 });
 
@@ -27,7 +34,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="en" className={anek.variable} suppressHydrationWarning>
+    <html lang="en" className={`${inter.variable} ${instrumentSerif.variable}`} suppressHydrationWarning>
       <body suppressHydrationWarning>
         {children}
         <Chatbot />
