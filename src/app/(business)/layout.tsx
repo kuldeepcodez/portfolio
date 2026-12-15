@@ -5,7 +5,7 @@ import { business } from "@/lib/business";
 
 const title = `${business.name} | App, web and software development`;
 const description =
-  "KuldeepCodez builds and maintains Android apps, web applications and business websites. Founded by Kuldeep Kumar in Punjab, India.";
+  "Android apps, web software and websites for businesses that have outgrown registers and spreadsheets. Run by Kuldeep Kumar in Punjab, India.";
 
 export const metadata: Metadata = {
   title: { default: title, template: `%s | ${business.name}` },
